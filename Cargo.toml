@@ -1,0 +1,41 @@
+[package]
+name = "xeroxviper-backend"
+version = "1.0.0"
+edition = "2021"
+description = "Rust serverless backend for xeroxviper.tech on Vercel"
+
+[lib]
+name = "xeroxviper_core"
+path = "rust/src/lib.rs"
+
+[[bin]]
+name = "health"
+path = "api/health.rs"
+
+[[bin]]
+name = "telemetry"
+path = "api/telemetry.rs"
+
+[[bin]]
+name = "probe"
+path = "api/probe.rs"
+
+[[bin]]
+name = "showcase-data"
+path = "api/showcase-data.rs"
+
+[[bin]]
+name = "dispatch"
+path = "api/dispatch.rs"
+
+[[bin]]
+name = "local-dev"
+path = "rust/src/bin/local_dev.rs"
+
+[dependencies]
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "net", "io-util"] }
+vercel_runtime = "1"

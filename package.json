@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/lib/__tests__/*.test.ts"
+    "test": "cargo test",
+    "rust:dev": "cargo run --bin local-dev"
   },
   "dependencies": {
     "lucide-react": "^1.83.0",

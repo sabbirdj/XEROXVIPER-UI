@@ -3,6 +3,11 @@
   "framework": "nextjs",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/**/*.rs": {
+      "runtime": "vercel-rust@4.0.9"
+    }
+  },
   "headers": [
     {
       "source": "/api/(.*)",

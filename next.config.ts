@@ -7,6 +7,17 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async rewrites() {
+    if (process.env.NODE_ENV === "development") {
+      return [
+        {
+          source: "/api/:path*",
+          destination: "http://127.0.0.1:3001/api/:path*",
+        },
+      ];
+    }
+    return [];
+  },
   async headers() {
     return [
       {
